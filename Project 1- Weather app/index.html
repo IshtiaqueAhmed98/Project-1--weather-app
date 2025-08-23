@@ -49,46 +49,45 @@
       const apiurl =
         "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
 
-      const searchBoxInput = document.querySelector(".search input");
+      const searchInput = document.querySelector(".search input");
       const searchButton = document.querySelector(".search button");
-      const weatherIcon = document.querySelector(".weather-icon");
+      const weatherInput = document.querySelector(".weather-icon");
 
       async function checkWeather(city) {
         const response = await fetch(apiurl + city + `&appid=${apiKey}`);
 
         if (response.status == 404) {
-          document.querySelector(".error").style.display = "block";
           document.querySelector(".weather").style.display = "none";
+          document.querySelector(".error").style.display = "block";
         } else {
           var data = await response.json();
           console.log(data);
 
-          document.querySelector(".temp").innerHTML =
-            Math.round(data.main.temp) + "°C";
-          document.querySelector(".city").innerHTML = data.name;
-          document.querySelector(".wind").innerHTML = data.wind.speed + "km/h";
+          document.querySelector(".temp").innerHTML = data.main.temp + "°C";
           document.querySelector(".humidity").innerHTML =
             data.main.humidity + "%";
+          document.querySelector(".city").innerHTML = data.name;
+          document.querySelector(".wind").innerHTML = data.wind.speed + "km/h";
 
           if (data.weather[0].main == "Clouds") {
-            weatherIcon.src = "../Images/clouds.png";
+            weatherInput.src = "../Images/clouds.png ";
           } else if (data.weather[0].main == "Clear") {
-            weatherIcon.src = "../Images/clear.png";
-          } else if (data.weather[0].main == "Rain") {
-            weatherIcon.src = "../Images/rain.png";
+            weatherInput.src = "../Images/clear.png ";
           } else if (data.weather[0].main == "Drizzle") {
-            weatherIcon.src = "../Images/drizzle.png";
+            weatherInput.src = "../Images/drizzle.png ";
           } else if (data.weather[0].main == "Mist") {
-            weatherIcon.src = "../Images/mist.png";
+            weatherInput.src = "../Images/mist.png ";
+          } else if (data.weather[0].main == "Rain") {
+            weatherInput.src = "../Images/rain.png ";
           }
 
           document.querySelector(".weather").style.display = "block";
-          document.querySelector(".error").style.display = "none";
+          // document.querySelector(".error").style.display = "none";
         }
       }
 
       searchButton.addEventListener("click", () => {
-        checkWeather(searchBoxInput.value);
+        checkWeather(searchInput.value);
       });
     </script>
   </body>
